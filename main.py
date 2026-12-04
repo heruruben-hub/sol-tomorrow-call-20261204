@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Write the SOL Tomorrow call to the entry output file."""
+"""Write the SOL Tomorrow call to the entry output file.
+
+Entry for the make.fun bounty
+u-hamsyh-sol-tomorrow-the-sharpest-call-wins-7941f882.
+Standard library only; no dependencies.
+"""
 
 import os
 
