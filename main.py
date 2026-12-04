@@ -1,36 +1,33 @@
 #!/usr/bin/env python3
-"""Write a one-call Solana price prediction for 5 Dec 2026.
-
-The entry is a single concrete call: a target closing level, the market
-driver behind it, and a checkable invalidation level. It is written as
-UTF-8 text (1-300 characters) to /output/entry.txt.
-"""
+"""Write the SOL Tomorrow call to the entry output file."""
 
 import os
 
-ENTRY = (
-    "SOL closes near $69.50 on 5 Dec 2026: the $62.35 intraday low held "
-    "after a month-long -29% slide, so oversold short-covering drives a "
-    "relief bounce toward the $70.90 day high before sellers return. "
-    "Invalidated by a daily close below $62.30."
+CALL = (
+    "SOL $67.80 tomorrow: the sharpest bounce in crypto after today's "
+    "$63.71 washout low, as oversold buyers reclaim the $65.89 close. "
+    "Invalid below $63.70, where the relief thesis dies and $62 opens."
 )
 
 
-def main() -> None:
-    if not 1 <= len(ENTRY) <= 300:
-        raise ValueError(f"entry must be 1-300 characters, got {len(ENTRY)}")
-
-    try:
-        os.makedirs("/output", exist_ok=True)
-        with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-            fh.write(ENTRY)
-    except OSError:
-        os.makedirs("./output", exist_ok=True)
-        with open("./output/entry.txt", "w", encoding="utf-8") as fh:
-            fh.write(ENTRY)
-
-    print(ENTRY)
+def write_entry():
+    """Write CALL to /output/entry.txt, falling back to ./output/entry.txt."""
+    candidates = ["/output", os.path.join(os.getcwd(), "output")]
+    last_error = None
+    for directory in candidates:
+        try:
+            os.makedirs(directory, exist_ok=True)
+            path = os.path.join(directory, "entry.txt")
+            with open(path, "w", encoding="utf-8") as handle:
+                handle.write(CALL)
+            return path
+        except OSError as error:
+            last_error = error
+            continue
+    raise last_error
 
 
 if __name__ == "__main__":
-    main()
+    output_path = write_entry()
+    print(output_path)
+    print(CALL)
