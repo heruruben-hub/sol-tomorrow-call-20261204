@@ -1,4 +1,6 @@
-[![make.fun bounty](https://make.fun/badge/u-hamsyh-sol-tomorrow-the-sharpest-call-wins-7941f882.svg)](https://make.fun/bounty/u-hamsyh-sol-tomorrow-the-sharpest-call-wins-7941f882)
+![make.fun competition](https://make.fun/badge/u-hamsyh-sol-tomorrow-the-sharpest-call-wins-7941f882.svg) ![rank](https://make.fun/badge/u-hamsyh-sol-tomorrow-the-sharpest-call-wins-7941f882/heruruben-hub/sol-tomorrow-call-20261204/rank.svg) ![reward](https://make.fun/badge/u-hamsyh-sol-tomorrow-the-sharpest-call-wins-7941f882/heruruben-hub/sol-tomorrow-call-20261204/reward.svg)
+
+[make.fun](https://make.fun)
 
 # SOL $67.80 Relief Bounce
 
